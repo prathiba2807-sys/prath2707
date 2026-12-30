@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.HeritageGuardAI" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/hg_ivory</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/hg_ivory</item>
+    </style>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="hg_ivory">#FFFAF7F0</color>
+    <color name="hg_gold">#FFC99A2E</color>
+    <color name="hg_bronze">#FF8E6A16</color>
+    <color name="hg_charcoal">#FF1E1B16</color>
+    <color name="hg_sand_border">#FFE5DCC8</color>
+</resources>
