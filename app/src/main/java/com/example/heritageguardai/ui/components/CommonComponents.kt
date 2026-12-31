@@ -1,5 +1,11 @@
 package com.example.heritageguardai.ui.components
 
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -24,6 +30,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.AccountBalance
+import androidx.compose.material.icons.rounded.AutoFixHigh
 import androidx.compose.material.icons.rounded.CenterFocusStrong
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.ErrorOutline
@@ -46,8 +53,12 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
@@ -841,9 +852,9 @@ enum class BottomTab(
     val icon: ImageVector
 ) {
     HOME("Home", Icons.Rounded.Home),
-    SCULPTURES("Sculptures", Icons.Rounded.AccountBalance),
+    LIBRARY("Library", Icons.Rounded.AccountBalance),
     SCAN("Scan", Icons.Rounded.CenterFocusStrong),
-    TWIN("3D Twin", Icons.Rounded.ViewInAr),
+    FORECAST("Forecast", Icons.Rounded.AutoFixHigh),
     PROFILE("Profile", Icons.Rounded.PersonOutline)
 }
 
@@ -853,73 +864,94 @@ fun HeritageBottomNavBar(
     onTabSelected: (BottomTab) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val infiniteTransition = rememberInfiniteTransition(label = "scanPulse")
+    val pulseScale by infiniteTransition.animateFloat(
+        initialValue = 1f,
+        targetValue = 1.12f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(800, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "pulse"
+    )
+
+    val isDark = MaterialTheme.colorScheme.background.red < 0.2f
+    val glassBg = if (isDark) Color(0xFF211C16).copy(alpha = 0.9f) else Color(0xFFFCF9F2).copy(alpha = 0.9f)
+
     Surface(
-        modifier = modifier.fillMaxWidth(),
-        color = HgNavSurface,
-        tonalElevation = 0.dp
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .shadow(12.dp, RoundedCornerShape(32.dp), clip = false),
+        color = glassBg,
+        shape = RoundedCornerShape(32.dp),
+        border = BorderStroke(1.dp, HgGold.copy(alpha = 0.35f))
     ) {
-        Column {
-            HorizontalDivider(thickness = 1.dp, color = HgBorder)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.SpaceAround,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                BottomTab.entries.forEach { tab ->
-                    val isSelected = tab == selectedTab
-                    val isCenterScan = tab == BottomTab.SCAN
-                    Column(
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.SpaceAround,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            BottomTab.entries.forEach { tab ->
+                val isSelected = tab == selectedTab
+                val isCenterScan = tab == BottomTab.SCAN
+                
+                if (isCenterScan) {
+                    Box(
                         modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(12.dp))
-                            .clickable { onTabSelected(tab) }
-                            .padding(vertical = 2.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                            .size(54.dp)
+                            .scale(pulseScale)
+                            .clip(CircleShape)
+                            .background(HgGold)
+                            .clickable {
+                                haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                onTabSelected(tab)
+                            },
+                        contentAlignment = Alignment.Center
                     ) {
-                        if (isCenterScan) {
-                            Box(
-                                modifier = Modifier
-                                    .size(width = 48.dp, height = 34.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(HgGold),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = tab.icon,
-                                    contentDescription = tab.label,
-                                    tint = HgInk,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                        } else {
-                            Box(
-                                modifier = Modifier
-                                    .size(width = 42.dp, height = 28.dp)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(if (isSelected) HgGoldSoft else Color.Transparent),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = tab.icon,
-                                    contentDescription = tab.label,
-                                    tint = if (isSelected) HgBronze else HgSlate,
-                                    modifier = Modifier.size(20.dp)
+                        Icon(
+                            imageVector = tab.icon,
+                            contentDescription = tab.label,
+                            tint = HgInk,
+                            modifier = Modifier.size(26.dp)
+                        )
+                    }
+                } else {
+                    Surface(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(20.dp))
+                            .clickable {
+                                haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                onTabSelected(tab)
+                            },
+                        color = if (isSelected) HgGoldSoft else Color.Transparent,
+                        shape = RoundedCornerShape(20.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Icon(
+                                imageVector = tab.icon,
+                                contentDescription = tab.label,
+                                tint = if (isSelected) HgBronze else HgSlate,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            if (isSelected) {
+                                Text(
+                                    text = tab.label,
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold
+                                    ),
+                                    color = HgBronze
                                 )
                             }
                         }
-                        Spacer(modifier = Modifier.height(3.dp))
-                        Text(
-                            text = tab.label,
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 10.sp,
-                                letterSpacing = 0.2.sp,
-                                fontWeight = if (isSelected || isCenterScan) FontWeight.Bold else FontWeight.Medium
-                            ),
-                            color = if (isSelected || isCenterScan) HgBronze else HgSlate,
-                            maxLines = 1
-                        )
                     }
                 }
             }

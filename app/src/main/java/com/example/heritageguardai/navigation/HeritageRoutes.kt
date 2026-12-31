@@ -19,12 +19,12 @@ enum class HeritageRoute(
 
     // Workspace & Monuments (Figma 08–13 + Monument Info)
     HOME("home", "Home dashboard", showBottomBar = true, BottomTab.HOME),
-    GALLERY("gallery", "Sculpture library", showBottomBar = true, BottomTab.SCULPTURES),
-    LIBRARY_FILTERS("library_filters", "Library filters", showBottomBar = true, BottomTab.SCULPTURES),
-    EMPTY_LIBRARY("empty_library", "Empty library", showBottomBar = true, BottomTab.SCULPTURES),
-    REGISTER_MONUMENT("register_monument", "Register sculpture", showBottomBar = true, BottomTab.SCULPTURES),
-    MONUMENT_DETAILS("monument_details", "Sculpture details", showBottomBar = true, BottomTab.SCULPTURES),
-    MONUMENT_INFO("monument_info", "Monument information", showBottomBar = true, BottomTab.SCULPTURES),
+    GALLERY("gallery", "Sculpture library", showBottomBar = true, BottomTab.LIBRARY),
+    LIBRARY_FILTERS("library_filters", "Library filters", showBottomBar = true, BottomTab.LIBRARY),
+    EMPTY_LIBRARY("empty_library", "Empty library", showBottomBar = true, BottomTab.LIBRARY),
+    REGISTER_MONUMENT("register_monument", "Register sculpture", showBottomBar = true, BottomTab.LIBRARY),
+    MONUMENT_DETAILS("monument_details", "Sculpture details", showBottomBar = true, BottomTab.LIBRARY),
+    MONUMENT_INFO("monument_info", "Monument information", showBottomBar = true, BottomTab.LIBRARY),
 
     // AI Scan & Damage Detection (Figma 14–19 + Crack & Erosion Results)
     CAMERA_SCAN("camera_scan", "AI Heritage Vision", showBottomBar = true, BottomTab.SCAN),
@@ -38,29 +38,29 @@ enum class HeritageRoute(
     INSPECTION_SAVED("inspection_saved", "Inspection saved", showBottomBar = true, BottomTab.SCAN),
 
     // Digital Twin & 3D Viewers (Figma 20–24 + 3D Monument + Damage Locations)
-    MODEL_GENERATION("model_generation", "Generate 3D model", showBottomBar = true, BottomTab.TWIN),
-    VIEWER_3D_SCULPTURE("viewer_3d_sculpture", "3D sculpture viewer", showBottomBar = true, BottomTab.TWIN),
-    VIEWER_3D_MONUMENT("viewer_3d_monument", "3D monument viewer", showBottomBar = true, BottomTab.TWIN),
-    DAMAGE_LOCATIONS("damage_locations", "Damage location map", showBottomBar = true, BottomTab.TWIN),
-    DIGITAL_TWIN("digital_twin", "Digital twin dashboard", showBottomBar = true, BottomTab.TWIN),
-    INSPECTION_TIMELINE("inspection_timeline", "Inspection timeline", showBottomBar = true, BottomTab.TWIN),
-    HISTORICAL_COMPARISON("historical_comparison", "Historical comparison", showBottomBar = true, BottomTab.TWIN),
+    MODEL_GENERATION("model_generation", "Generate 3D model", showBottomBar = true, BottomTab.FORECAST),
+    VIEWER_3D_SCULPTURE("viewer_3d_sculpture", "3D sculpture viewer", showBottomBar = true, BottomTab.FORECAST),
+    VIEWER_3D_MONUMENT("viewer_3d_monument", "3D monument viewer", showBottomBar = true, BottomTab.FORECAST),
+    DAMAGE_LOCATIONS("damage_locations", "Damage location map", showBottomBar = true, BottomTab.FORECAST),
+    DIGITAL_TWIN("digital_twin", "Digital twin dashboard", showBottomBar = true, BottomTab.FORECAST),
+    INSPECTION_TIMELINE("inspection_timeline", "Inspection timeline", showBottomBar = true, BottomTab.FORECAST),
+    HISTORICAL_COMPARISON("historical_comparison", "Historical comparison", showBottomBar = true, BottomTab.FORECAST),
 
     // Forecasts & Environment (Figma 25–27 + 4 dedicated monitors + Predictive Analytics)
-    FUTURE_PREDICTION("future_prediction", "Future damage prediction", showBottomBar = true, BottomTab.TWIN),
-    FUTURE_3D("future_3d", "Future 3D visualisation", showBottomBar = true, BottomTab.TWIN),
-    ENVIRONMENT_DASHBOARD("environment_dashboard", "Environmental monitoring", showBottomBar = true, BottomTab.TWIN),
-    TEMPERATURE_MONITOR("temperature_monitor", "Temperature monitoring", showBottomBar = true, BottomTab.TWIN),
-    HUMIDITY_MONITOR("humidity_monitor", "Humidity monitoring", showBottomBar = true, BottomTab.TWIN),
-    RAINFALL_MONITOR("rainfall_monitor", "Rainfall monitoring", showBottomBar = true, BottomTab.TWIN),
-    POLLUTION_MONITOR("pollution_monitor", "Pollution monitoring", showBottomBar = true, BottomTab.TWIN),
-    PREDICTIVE_ANALYTICS("predictive_analytics", "Predictive analytics", showBottomBar = true, BottomTab.TWIN),
+    FUTURE_PREDICTION("future_prediction", "Future damage prediction", showBottomBar = true, BottomTab.FORECAST),
+    FUTURE_3D("future_3d", "Future 3D visualisation", showBottomBar = true, BottomTab.FORECAST),
+    ENVIRONMENT_DASHBOARD("environment_dashboard", "Environmental monitoring", showBottomBar = true, BottomTab.FORECAST),
+    TEMPERATURE_MONITOR("temperature_monitor", "Temperature monitoring", showBottomBar = true, BottomTab.FORECAST),
+    HUMIDITY_MONITOR("humidity_monitor", "Humidity monitoring", showBottomBar = true, BottomTab.FORECAST),
+    RAINFALL_MONITOR("rainfall_monitor", "Rainfall monitoring", showBottomBar = true, BottomTab.FORECAST),
+    POLLUTION_MONITOR("pollution_monitor", "Pollution monitoring", showBottomBar = true, BottomTab.FORECAST),
+    PREDICTIVE_ANALYTICS("predictive_analytics", "Predictive analytics", showBottomBar = true, BottomTab.FORECAST),
 
     // Restoration, Maintenance & Reports (Figma 28–31 + Maintenance Planning)
-    RESTORATION_STUDIO("restoration_studio", "AI restoration studio", showBottomBar = true, BottomTab.TWIN),
-    HISTORICAL_REFERENCES("historical_references", "Historical references", showBottomBar = true, BottomTab.TWIN),
-    RESTORATION_PROPOSAL("restoration_proposal", "Restoration proposal", showBottomBar = true, BottomTab.TWIN),
-    MAINTENANCE_PLANNING("maintenance_planning", "Maintenance planning", showBottomBar = true, BottomTab.TWIN),
+    RESTORATION_STUDIO("restoration_studio", "AI restoration studio", showBottomBar = true, BottomTab.FORECAST),
+    HISTORICAL_REFERENCES("historical_references", "Historical references", showBottomBar = true, BottomTab.FORECAST),
+    RESTORATION_PROPOSAL("restoration_proposal", "Restoration proposal", showBottomBar = true, BottomTab.FORECAST),
+    MAINTENANCE_PLANNING("maintenance_planning", "Maintenance planning", showBottomBar = true, BottomTab.FORECAST),
     REPORTS_DOWNLOADS("reports_downloads", "Reports & downloads", showBottomBar = true, BottomTab.PROFILE),
 
     // Profile & Support (Figma 32–36)

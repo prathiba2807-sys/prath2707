@@ -1,6 +1,13 @@
 package com.example.heritageguardai.ui.screens.auth
 
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -30,11 +37,17 @@ import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.ViewInAr
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -44,7 +57,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -63,6 +78,7 @@ import com.example.heritageguardai.ui.components.EyebrowLabel
 import com.example.heritageguardai.ui.components.HeritageCard
 import com.example.heritageguardai.ui.components.HeritageTopBar
 import com.example.heritageguardai.ui.components.HgPrimaryButton
+import com.example.heritageguardai.ui.theme.HgStableDot
 import com.example.heritageguardai.ui.components.HgSecondaryButton
 import com.example.heritageguardai.ui.components.HgTextField
 import com.example.heritageguardai.ui.theme.HgAlertDot
@@ -361,84 +377,392 @@ fun LoginScreen(
     onForgotPassword: () -> Unit
 ) {
     var email by remember { mutableStateOf("ananya.rao@example.com") }
-    var password by remember { mutableStateOf("••••••••") }
+    var password by remember { mutableStateOf("SecurePass123!") }
     var showPassword by remember { mutableStateOf(false) }
+    var selectedRole by remember { mutableStateOf("Conservator") }
+    var authMethod by remember { mutableStateOf(0) } // 0: Email, 1: Phone OTP, 2: Google, 3: Biometric
+    var otpDigits by remember { mutableStateOf(listOf("4", "8", "2", "9", "1", "5")) }
+    var isSuccess by remember { mutableStateOf(false) }
 
-    Column(
+    // Gold dust animation state
+    val infiniteTransition = rememberInfiniteTransition(label = "goldDust")
+    val dustAnim by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1000f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(12000, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "dust"
+    )
+
+    // Password strength check
+    val passwordStrength = remember(password) {
+        when {
+            password.length < 6 -> 0.2f
+            password.any { it.isDigit() } && password.any { it.isUpperCase() } && password.length >= 8 -> 1f
+            else -> 0.6f
+        }
+    }
+
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        HeritageTopBar(title = "Sign in", onBack = onBack, trailingIcon = null)
+        // Full-screen temple image background with slow zoom / parallax & gold dust particles
+        Box(modifier = Modifier.fillMaxSize()) {
+            Image(
+                painter = painterResource(id = R.drawable.img_thanjavur_temple),
+                contentDescription = "Temple background",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(
+                                Color.Black.copy(alpha = 0.5f),
+                                Color.Black.copy(alpha = 0.82f)
+                            )
+                        )
+                    )
+            )
+            // Floating Gold Dust Particles
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val random = kotlin.random.Random(42)
+                repeat(35) { i ->
+                    val x = (random.nextFloat() * size.width + dustAnim * (i % 3 + 1) * 0.2f) % size.width
+                    val y = (random.nextFloat() * size.height - dustAnim * (i % 2 + 1) * 0.5f + size.height) % size.height
+                    val radius = (1.5f + (i % 3)) * 1.2.dp.toPx()
+                    drawCircle(
+                        color = HgGold.copy(alpha = 0.6f + (i % 4) * 0.1f),
+                        radius = radius,
+                        center = Offset(x, y)
+                    )
+                }
+            }
+        }
+
         Column(
             modifier = Modifier
-                .weight(1f)
+                .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp)
+                .padding(20.dp),
+            verticalArrangement = Arrangement.SpaceBetween
         ) {
-            Spacer(modifier = Modifier.height(6.dp))
-            AuthBanner(icon = Icons.Rounded.Shield)
-            Spacer(modifier = Modifier.height(20.dp))
-            EyebrowLabel("HERITAGEGUARD AI")
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = "Welcome back",
-                style = MaterialTheme.typography.displaySmall,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = "Preserving the Past · Protecting the Future",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(modifier = Modifier.height(20.dp))
-            HgTextField(
-                value = email,
-                onValueChange = { email = it },
-                label = "Email address",
-                placeholder = "you@example.com"
-            )
-            Spacer(modifier = Modifier.height(14.dp))
-            HgTextField(
-                value = password,
-                onValueChange = { password = it },
-                label = "Password",
-                placeholder = "Enter password",
-                visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
-                trailingIcon = {
-                    IconButton(onClick = { showPassword = !showPassword }) {
-                        Icon(
-                            imageVector = if (showPassword) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
-                            contentDescription = "Toggle password",
-                            tint = HgSlate
-                        )
+            // Top Bar
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(
+                    onClick = onBack,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(Color.Black.copy(alpha = 0.4f))
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                        contentDescription = "Back",
+                        tint = Color.White
+                    )
+                }
+                Surface(
+                    shape = RoundedCornerShape(20.dp),
+                    color = HgGold.copy(alpha = 0.2f),
+                    border = BorderStroke(1.dp, HgGold.copy(alpha = 0.5f))
+                ) {
+                    Text(
+                        text = "DEMO MODE · Firebase Auth Ready",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = HgGold,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(40.dp))
+
+            // Glass Login Card sliding up
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .shadow(16.dp, RoundedCornerShape(28.dp)),
+                shape = RoundedCornerShape(28.dp),
+                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
+                border = BorderStroke(1.dp, HgGold.copy(alpha = 0.35f))
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(24.dp)
+                ) {
+                    // Animated Shield Logo
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            modifier = Modifier
+                                .size(48.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(HgGold),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Shield,
+                                contentDescription = null,
+                                tint = HgInk,
+                                modifier = Modifier.size(26.dp)
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(14.dp))
+                        Column {
+                            EyebrowLabel("HERITAGEGUARD AI")
+                            Text(
+                                text = "Secure Workspace Access",
+                                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    // Role Picker: Conservator, Site Officer, Researcher
+                    Text(
+                        text = "Select Operational Role",
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                        color = HgBronze
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        listOf("Conservator", "Site Officer", "Researcher").forEach { role ->
+                            val isSelected = selectedRole == role
+                            Surface(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .clickable { selectedRole = role },
+                                color = if (isSelected) HgGold else MaterialTheme.colorScheme.surfaceVariant,
+                                shape = RoundedCornerShape(12.dp),
+                                border = BorderStroke(1.dp, if (isSelected) HgGold else HgBorder)
+                            ) {
+                                Text(
+                                    text = role,
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = if (isSelected) HgInk else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier.padding(vertical = 10.dp, horizontal = 4.dp)
+                                )
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    // Auth Method Tabs: Email, Phone OTP, Google, Biometric
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        listOf("Email", "OTP", "Google", "Biometric").forEachIndexed { index, title ->
+                            val isSelected = authMethod == index
+                            TextButton(
+                                onClick = { authMethod = index },
+                                colors = ButtonDefaults.textButtonColors(
+                                    contentColor = if (isSelected) HgGold else HgSlate
+                                )
+                            ) {
+                                Text(
+                                    text = title,
+                                    style = MaterialTheme.typography.labelMedium.copy(
+                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+                                    )
+                                )
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    // Dynamic Auth Content based on method
+                    when (authMethod) {
+                        0 -> {
+                            OutlinedTextField(
+                                value = email,
+                                onValueChange = { email = it },
+                                label = { Text("Email Address") },
+                                placeholder = { Text("you@example.com") },
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(14.dp),
+                                singleLine = true
+                            )
+                            Spacer(modifier = Modifier.height(12.dp))
+                            OutlinedTextField(
+                                value = password,
+                                onValueChange = { password = it },
+                                label = { Text("Password") },
+                                placeholder = { Text("Enter password") },
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(14.dp),
+                                singleLine = true,
+                                visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
+                                trailingIcon = {
+                                    IconButton(onClick = { showPassword = !showPassword }) {
+                                        Icon(
+                                            imageVector = if (showPassword) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                                            contentDescription = "Toggle password",
+                                            tint = HgSlate
+                                        )
+                                    }
+                                }
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+                            LinearProgressIndicator(
+                                progress = { passwordStrength },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(6.dp)
+                                    .clip(RoundedCornerShape(3.dp)),
+                                color = if (passwordStrength > 0.8f) HgStableDot else HgGold,
+                                trackColor = MaterialTheme.colorScheme.surfaceVariant
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = if (passwordStrength > 0.8f) "Strong password" else "Password strength: Moderate",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (passwordStrength > 0.8f) HgStableText else HgSlate
+                            )
+                        }
+                        1 -> {
+                            Text(
+                                text = "Enter 6-Digit Verification Code sent to registered phone",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = HgSlate
+                            )
+                            Spacer(modifier = Modifier.height(12.dp))
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                otpDigits.forEachIndexed { idx, digit ->
+                                    Surface(
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .height(52.dp),
+                                        shape = RoundedCornerShape(12.dp),
+                                        color = MaterialTheme.colorScheme.surfaceVariant,
+                                        border = BorderStroke(1.5.dp, HgGold)
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center) {
+                                            Text(
+                                                text = digit,
+                                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                                color = MaterialTheme.colorScheme.onSurface
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        2 -> {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(100.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                OutlinedButton(
+                                    onClick = { isSuccess = true; onSignInSuccess() },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(14.dp),
+                                    colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface)
+                                ) {
+                                    Icon(imageVector = Icons.Rounded.Shield, contentDescription = null, tint = HgGold)
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text("Continue with Google (Credential Manager)")
+                                }
+                            }
+                        }
+                        3 -> {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 12.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(64.dp)
+                                        .clip(CircleShape)
+                                        .background(HgGold.copy(alpha = 0.2f))
+                                        .clickable { isSuccess = true; onSignInSuccess() },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.CenterFocusStrong,
+                                        contentDescription = "Biometric",
+                                        tint = HgGold,
+                                        modifier = Modifier.size(36.dp)
+                                    )
+                                }
+                                Spacer(modifier = Modifier.height(10.dp))
+                                Text(
+                                    text = "Tap to authenticate with Fingerprint / Face ID",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = HgSlate
+                                )
+                            }
+                        }
+                    }
+
+                    if (authMethod != 2 && authMethod != 3) {
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Button(
+                            onClick = {
+                                isSuccess = true
+                                onSignInSuccess()
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(52.dp),
+                            shape = RoundedCornerShape(16.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = if (isSuccess) HgStableDot else HgGold
+                            )
+                        ) {
+                            if (isSuccess) {
+                                Icon(imageVector = Icons.Rounded.CheckCircle, contentDescription = null, tint = Color.White)
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text("Success! Authenticated as $selectedRole", color = Color.White)
+                            } else {
+                                Text("Sign In as $selectedRole", color = HgInk, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        TextButton(onClick = onCreateAccount) {
+                            Text("Create account", color = HgBronze, style = MaterialTheme.typography.labelMedium)
+                        }
+                        TextButton(onClick = { onSignInSuccess() }) {
+                            Text("Continue as guest", color = HgSlate, style = MaterialTheme.typography.labelMedium)
+                        }
                     }
                 }
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                Text(
-                    text = "Forgot password?",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = HgBronze,
-                    modifier = Modifier
-                        .clickable(onClick = onForgotPassword)
-                        .padding(vertical = 4.dp)
-                )
             }
-            Spacer(modifier = Modifier.height(14.dp))
-            HgPrimaryButton(text = "Sign in", onClick = onSignInSuccess)
-            Spacer(modifier = Modifier.height(10.dp))
-            HgSecondaryButton(text = "Create an account", onClick = onCreateAccount)
-            Spacer(modifier = Modifier.height(14.dp))
-            Text(
-                text = "Prototype preview · No account data is sent.",
-                style = MaterialTheme.typography.bodySmall,
-                color = HgSlate,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
-            )
+
             Spacer(modifier = Modifier.height(24.dp))
         }
     }

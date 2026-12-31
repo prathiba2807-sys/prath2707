@@ -170,9 +170,9 @@ fun HeritageGuardApp(
                     onTabSelected = { tab ->
                         val target = when (tab) {
                             BottomTab.HOME -> HeritageRoute.HOME
-                            BottomTab.SCULPTURES -> HeritageRoute.GALLERY
+                            BottomTab.LIBRARY -> HeritageRoute.GALLERY
                             BottomTab.SCAN -> HeritageRoute.CAMERA_SCAN
-                            BottomTab.TWIN -> HeritageRoute.DIGITAL_TWIN
+                            BottomTab.FORECAST -> HeritageRoute.DIGITAL_TWIN
                             BottomTab.PROFILE -> HeritageRoute.PROFILE
                         }
                         navController.navigate(target.route) {
