@@ -79,6 +79,7 @@ import com.example.heritageguardai.ui.components.EyebrowLabel
 import com.example.heritageguardai.ui.components.HeritageCard
 import com.example.heritageguardai.ui.components.HeritageTopBar
 import com.example.heritageguardai.ui.components.HgPrimaryButton
+import com.example.heritageguardai.ui.components.LiveMonumentBackground
 import com.example.heritageguardai.ui.theme.HgStableDot
 import com.example.heritageguardai.ui.components.HgSecondaryButton
 import com.example.heritageguardai.ui.components.HgTextField
@@ -186,22 +187,23 @@ fun OnboardingSlideScreen(
     onSkip: () -> Unit,
     onContinue: () -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-    ) {
-        HeritageTopBar(
-            title = topTitle,
-            onBack = onBack,
-            trailingIcon = null
-        )
+    LiveMonumentBackground {
         Column(
             modifier = Modifier
-                .weight(1f)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp)
+                .fillMaxSize()
+                .background(Color.Transparent)
         ) {
+            HeritageTopBar(
+                title = topTitle,
+                onBack = onBack,
+                trailingIcon = null
+            )
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp)
+            ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -312,6 +314,7 @@ fun OnboardingSlideScreen(
             Spacer(modifier = Modifier.height(24.dp))
         }
     }
+}
 }
 
 @Composable
