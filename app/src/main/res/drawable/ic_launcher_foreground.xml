@@ -5,51 +5,65 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Protective Shield Base (Emerald #10A878) -->
-    <path
-        android:fillColor="#10A878"
-        android:pathData="M54,18 C72,18 86,22 86,22 L86,52 C86,72 71,86 54,94 C37,86 22,72 22,52 L22,22 C22,22 36,18 54,18 Z" />
+    <!-- Scaled group centering the emblem inside the 108x108 adaptive icon canvas -->
+    <group
+        android:scaleX="0.095"
+        android:scaleY="0.095"
+        android:translateX="7"
+        android:translateY="7">
 
-    <!-- Shield Inner Glow / Border Highlight -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#35D6E8"
-        android:strokeWidth="1.5"
-        android:pathData="M54,21 C70,21 83,25 83,25 L83,52 C83,70 69,83 54,90 C39,83 25,70 25,52 L25,25 C25,25 38,21 54,21 Z" />
+        <!-- Protective Shield Outer Frame -->
+        <path
+            android:fillColor="#14345A"
+            android:strokeColor="#14A877"
+            android:strokeWidth="34"
+            android:strokeLineJoin="round"
+            android:pathData="M512,132 L820,248 V500 C820,708 694,830 512,910 C330,830 204,708 204,500 V248 Z" />
 
-    <!-- Temple Gopuram Silhouette (Antique Gold #C9A24A) -->
-    <!-- Base tier -->
-    <path
-        android:fillColor="#C9A24A"
-        android:pathData="M42,74 L66,74 L68,62 L40,62 Z" />
-    <!-- Tier 2 -->
-    <path
-        android:fillColor="#C9A24A"
-        android:pathData="M44,62 L64,62 L66,52 L42,52 Z" />
-    <!-- Tier 3 -->
-    <path
-        android:fillColor="#C9A24A"
-        android:pathData="M46,52 L62,52 L64,42 L44,42 Z" />
-    <!-- Gopuram apex / dome -->
-    <path
-        android:fillColor="#C9A24A"
-        android:pathData="M48,42 L60,42 L54,30 Z" />
+        <!-- Sun Glow Circle behind Gopuram -->
+        <path
+            android:fillColor="#FFD977"
+            android:fillAlpha="0.45"
+            android:pathData="M512,512 m-270,0 a270,270 0,1 1,540 0 a270,270 0,1 1,-540 0" />
 
-    <!-- AI Circuit Nodes & Connections (Cyan #35D6E8) -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#35D6E8"
-        android:strokeWidth="1.2"
-        android:pathData="M34,48 L46,48 M62,48 L74,48 M38,62 L44,62 M64,62 L70,62" />
-    <path
-        android:fillColor="#35D6E8"
-        android:pathData="M34,48 a2,2 0,1 1,-4 0 a2,2 0,1 1,4 0 M74,48 a2,2 0,1 1,-4 0 a2,2 0,1 1,4 0 M38,62 a2,2 0,1 1,-4 0 a2,2 0,1 1,4 0 M70,62 a2,2 0,1 1,-4 0 a2,2 0,1 1,4 0" />
+        <!-- Temple Gopuram Tiers (Antique Gold) -->
+        <path android:fillColor="#E8BC55" android:pathData="M344,700 L364,626 L660,626 L680,700 Z" />
+        <path android:fillColor="#FFE7A0" android:pathData="M338,700 h348 a6,6 0,0 1,6,6 v0 a6,6 0,0 1,-6,6 h-348 a6,6 0,0 1,-6,-6 v0 a6,6 0,0 1,6,-6 z" />
+        <path android:fillColor="#6B4612" android:pathData="M430,640 h16 a8,8 0,0 1,8,8 v34 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-34 a8,8 0,0 1,8,-8 z" />
+        <path android:fillColor="#6B4612" android:pathData="M504,640 h16 a8,8 0,0 1,8,8 v34 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-34 a8,8 0,0 1,8,-8 z" />
+        <path android:fillColor="#6B4612" android:pathData="M578,640 h16 a8,8 0,0 1,8,8 v34 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-34 a8,8 0,0 1,8,-8 z" />
 
-    <!-- Thin Scan Line (Cyan #35D6E8) -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#35D6E8"
-        android:strokeWidth="2"
-        android:strokeLineCap="round"
-        android:pathData="M28,54 L80,54" />
+        <path android:fillColor="#E8BC55" android:pathData="M374,614 L400,548 L624,548 L650,614 Z" />
+        <path android:fillColor="#FFE7A0" android:pathData="M362,614 h300 a6,6 0,0 1,6,6 v0 a6,6 0,0 1,-6,6 h-300 a6,6 0,0 1,-6,-6 v0 a6,6 0,0 1,6,-6 z" />
+        <path android:fillColor="#6B4612" android:pathData="M448,562 h16 a8,8 0,0 1,8,8 v26 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-26 a8,8 0,0 1,8,-8 z" />
+        <path android:fillColor="#6B4612" android:pathData="M504,562 h16 a8,8 0,0 1,8,8 v26 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-26 a8,8 0,0 1,8,-8 z" />
+        <path android:fillColor="#6B4612" android:pathData="M560,562 h16 a8,8 0,0 1,8,8 v26 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-26 a8,8 0,0 1,8,-8 z" />
+
+        <path android:fillColor="#E8BC55" android:pathData="M408,536 L432,476 L592,476 L616,536 Z" />
+        <path android:fillColor="#FFE7A0" android:pathData="M396,536 h232 a6,6 0,0 1,6,6 v0 a6,6 0,0 1,-6,6 h-232 a6,6 0,0 1,-6,-6 v0 a6,6 0,0 1,6,-6 z" />
+        <path android:fillColor="#6B4612" android:pathData="M464,490 h16 a8,8 0,0 1,8,8 v20 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-20 a8,8 0,0 1,8,-8 z" />
+        <path android:fillColor="#6B4612" android:pathData="M504,490 h16 a8,8 0,0 1,8,8 v20 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-20 a8,8 0,0 1,8,-8 z" />
+        <path android:fillColor="#6B4612" android:pathData="M544,490 h16 a8,8 0,0 1,8,8 v20 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-20 a8,8 0,0 1,8,-8 z" />
+
+        <path android:fillColor="#E8BC55" android:pathData="M440,466 L462,414 L562,414 L584,466 Z" />
+        <path android:fillColor="#FFE7A0" android:pathData="M428,466 h168 a6,6 0,0 1,6,6 v0 a6,6 0,0 1,-6,6 h-168 a6,6 0,0 1,-6,-6 v0 a6,6 0,0 1,6,-6 z" />
+        <path android:fillColor="#6B4612" android:pathData="M479,428 h16 a8,8 0,0 1,8,8 v12 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-12 a8,8 0,0 1,8,-8 z" />
+        <path android:fillColor="#6B4612" android:pathData="M504,428 h16 a8,8 0,0 1,8,8 v12 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-12 a8,8 0,0 1,8,-8 z" />
+        <path android:fillColor="#6B4612" android:pathData="M529,428 h16 a8,8 0,0 1,8,8 v12 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-12 a8,8 0,0 1,8,-8 z" />
+
+        <path android:fillColor="#E8BC55" android:pathData="M462,402 Q462,344 512,332 Q562,344 562,402 Z" />
+        <path android:fillColor="#FFE7A0" android:pathData="M506,292 h12 v46 h-12 z" />
+        <path android:fillColor="#FFF0B8" android:pathData="M512,271 a15,15 0,1 1,0,30 a15,15 0,1 1,0,-30 z" />
+
+        <!-- Base Altar / Foundation -->
+        <path android:fillColor="#07101F" android:pathData="M476,712 V668 A36,36 0 0,1 548,668 V712 Z" />
+
+        <!-- AI Scan Line & Circuit Nodes (Cyan) -->
+        <path android:fillColor="#00000000" android:strokeColor="#35D6E8" android:strokeWidth="16" android:pathData="M232,575 H792" />
+        <path android:fillColor="#00000000" android:strokeColor="#9FF6FF" android:strokeWidth="6" android:pathData="M232,575 H792" />
+        <path android:fillColor="#35D6E8" android:pathData="M232,559 a16,16 0,1 1,0,32 a16,16 0,1 1,0,-32 z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M232,569 a6,6 0,1 1,0,12 a6,6 0,1 1,0,-12 z" />
+        <path android:fillColor="#35D6E8" android:pathData="M792,559 a16,16 0,1 1,0,32 a16,16 0,1 1,0,-32 z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M792,569 a6,6 0,1 1,0,12 a6,6 0,1 1,0,-12 z" />
+    </group>
 </vector>

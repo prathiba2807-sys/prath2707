@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+
+    <!-- Background Gradient / Rect -->
+    <path
+        android:fillColor="#07101F"
+        android:pathData="M0,0h1024v1024h-1024z" />
+
+    <!-- Outer Decorative Rings -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#35D6E8"
+        android:strokeWidth="2"
+        android:pathData="M512,512 m-400,0 a400,400 0,1 1,800 0 a400,400 0,1 1,-800 0"
+        android:strokeAlpha="0.18" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#35D6E8"
+        android:strokeWidth="2"
+        android:pathData="M512,512 m-450,0 a450,450 0,1 1,900 0 a450,450 0,1 1,-900 0"
+        android:strokeAlpha="0.18" />
+
+    <!-- Protective Shield Outer Frame -->
+    <path
+        android:fillColor="#14345A"
+        android:strokeColor="#14A877"
+        android:strokeWidth="34"
+        android:strokeLineJoin="round"
+        android:pathData="M512,132 L820,248 V500 C820,708 694,830 512,910 C330,830 204,708 204,500 V248 Z" />
+
+    <!-- Sun Glow Circle behind Gopuram -->
+    <path
+        android:fillColor="#FFD977"
+        android:fillAlpha="0.45"
+        android:pathData="M512,512 m-270,0 a270,270 0,1 1,540 0 a270,270 0,1 1,-540 0" />
+
+    <!-- Temple Gopuram Tiers (Antique Gold) -->
+    <!-- Base Tier -->
+    <path
+        android:fillColor="#E8BC55"
+        android:pathData="M344,700 L364,626 L660,626 L680,700 Z" />
+    <path android:fillColor="#FFE7A0" android:pathData="M338,700 h348 a6,6 0,0 1,6,6 v0 a6,6 0,0 1,-6,6 h-348 a6,6 0,0 1,-6,-6 v0 a6,6 0,0 1,6,-6 z" />
+    <path android:fillColor="#6B4612" android:pathData="M430,640 h16 a8,8 0,0 1,8,8 v34 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-34 a8,8 0,0 1,8,-8 z" />
+    <path android:fillColor="#6B4612" android:pathData="M504,640 h16 a8,8 0,0 1,8,8 v34 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-34 a8,8 0,0 1,8,-8 z" />
+    <path android:fillColor="#6B4612" android:pathData="M578,640 h16 a8,8 0,0 1,8,8 v34 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-34 a8,8 0,0 1,8,-8 z" />
+
+    <!-- Tier 2 -->
+    <path
+        android:fillColor="#E8BC55"
+        android:pathData="M374,614 L400,548 L624,548 L650,614 Z" />
+    <path android:fillColor="#FFE7A0" android:pathData="M362,614 h300 a6,6 0,0 1,6,6 v0 a6,6 0,0 1,-6,6 h-300 a6,6 0,0 1,-6,-6 v0 a6,6 0,0 1,6,-6 z" />
+    <path android:fillColor="#6B4612" android:pathData="M448,562 h16 a8,8 0,0 1,8,8 v26 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-26 a8,8 0,0 1,8,-8 z" />
+    <path android:fillColor="#6B4612" android:pathData="M504,562 h16 a8,8 0,0 1,8,8 v26 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-26 a8,8 0,0 1,8,-8 z" />
+    <path android:fillColor="#6B4612" android:pathData="M560,562 h16 a8,8 0,0 1,8,8 v26 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-26 a8,8 0,0 1,8,-8 z" />
+
+    <!-- Tier 3 -->
+    <path
+        android:fillColor="#E8BC55"
+        android:pathData="M408,536 L432,476 L592,476 L616,536 Z" />
+    <path android:fillColor="#FFE7A0" android:pathData="M396,536 h232 a6,6 0,0 1,6,6 v0 a6,6 0,0 1,-6,6 h-232 a6,6 0,0 1,-6,-6 v0 a6,6 0,0 1,6,-6 z" />
+    <path android:fillColor="#6B4612" android:pathData="M464,490 h16 a8,8 0,0 1,8,8 v20 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-20 a8,8 0,0 1,8,-8 z" />
+    <path android:fillColor="#6B4612" android:pathData="M504,490 h16 a8,8 0,0 1,8,8 v20 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-20 a8,8 0,0 1,8,-8 z" />
+    <path android:fillColor="#6B4612" android:pathData="M544,490 h16 a8,8 0,0 1,8,8 v20 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-20 a8,8 0,0 1,8,-8 z" />
+
+    <!-- Tier 4 -->
+    <path
+        android:fillColor="#E8BC55"
+        android:pathData="M440,466 L462,414 L562,414 L584,466 Z" />
+    <path android:fillColor="#FFE7A0" android:pathData="M428,466 h168 a6,6 0,0 1,6,6 v0 a6,6 0,0 1,-6,6 h-168 a6,6 0,0 1,-6,-6 v0 a6,6 0,0 1,6,-6 z" />
+    <path android:fillColor="#6B4612" android:pathData="M479,428 h16 a8,8 0,0 1,8,8 v12 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-12 a8,8 0,0 1,8,-8 z" />
+    <path android:fillColor="#6B4612" android:pathData="M504,428 h16 a8,8 0,0 1,8,8 v12 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-12 a8,8 0,0 1,8,-8 z" />
+    <path android:fillColor="#6B4612" android:pathData="M529,428 h16 a8,8 0,0 1,8,8 v12 a8,8 0,0 1,-8,8 h-16 a8,8 0,0 1,-8,-8 v-12 a8,8 0,0 1,8,-8 z" />
+
+    <!-- Apex / Dome -->
+    <path
+        android:fillColor="#E8BC55"
+        android:pathData="M462,402 Q462,344 512,332 Q562,344 562,402 Z" />
+    <path android:fillColor="#FFE7A0" android:pathData="M506,292 h12 v46 h-12 z" />
+    <path android:fillColor="#FFF0B8" android:pathData="M512,271 a15,15 0,1 1,0,30 a15,15 0,1 1,0,-30 z" />
+
+    <!-- Base Altar / Foundation -->
+    <path
+        android:fillColor="#07101F"
+        android:pathData="M476,712 V668 A36,36 0 0,1 548,668 V712 Z" />
+
+    <!-- AI Scan Line & Circuit Nodes (Cyan) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#35D6E8"
+        android:strokeWidth="16"
+        android:pathData="M232,575 H792" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#9FF6FF"
+        android:strokeWidth="6"
+        android:pathData="M232,575 H792" />
+    <path android:fillColor="#35D6E8" android:pathData="M232,559 a16,16 0,1 1,0,32 a16,16 0,1 1,0,-32 z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M232,569 a6,6 0,1 1,0,12 a6,6 0,1 1,0,-12 z" />
+    <path android:fillColor="#35D6E8" android:pathData="M792,559 a16,16 0,1 1,0,32 a16,16 0,1 1,0,-32 z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M792,569 a6,6 0,1 1,0,12 a6,6 0,1 1,0,-12 z" />
+
+    <!-- Motto / Brand divider -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#D9B45A"
+        android:strokeWidth="3"
+        android:pathData="M292,808 H478 M546,808 H732" />
+    <path android:fillColor="#D9B45A" android:pathData="M512,796 L524,808 L512,820 L500,808 Z" />
+</vector>
