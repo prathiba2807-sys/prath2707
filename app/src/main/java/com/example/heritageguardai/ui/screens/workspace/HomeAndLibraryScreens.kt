@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -36,6 +37,7 @@ import androidx.compose.material.icons.rounded.AddAPhoto
 import androidx.compose.material.icons.rounded.Assessment
 import androidx.compose.material.icons.rounded.CenterFocusStrong
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.History
@@ -123,7 +125,7 @@ fun HomeDashboardScreen(
     onOpenMaintenance: () -> Unit,
     onOpenTimeline: () -> Unit
 ) {
-    val featured = monuments.first()
+    val featured = monuments.firstOrNull() ?: monuments.first()
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -136,34 +138,44 @@ fun HomeDashboardScreen(
         )
         LazyColumn(
             modifier = Modifier.weight(1f),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            // 1. Greeting with the motto
             item {
-                Column {
-                    EyebrowLabel("PRESERVATION WORKSPACE")
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        EyebrowLabel("PRESERVATION WORKSPACE")
+                        com.example.heritageguardai.ui.components.DemoDataBadge(text = "Demonstration data")
+                    }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "Hello, Ananya.",
-                        style = MaterialTheme.typography.displaySmall,
+                        style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onBackground
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Here is your heritage monitoring overview.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        text = "Preserving the Past, Predicting the Future",
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            fontWeight = FontWeight.Medium,
+                            color = com.example.heritageguardai.ui.theme.HgAntiqueGold
+                        )
                     )
                 }
             }
 
-            // Hero Featured Monument card (matching Figma)
+            // 2. Hero monument banner with health score ring and "Scan now" button
             item {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(178.dp)
-                        .clip(RoundedCornerShape(16.dp))
+                        .height(210.dp)
+                        .clip(RoundedCornerShape(24.dp))
                         .clickable { onOpenMonument(featured) }
                 ) {
                     Image(
@@ -177,122 +189,94 @@ fun HomeDashboardScreen(
                             .fillMaxSize()
                             .background(
                                 Brush.verticalGradient(
-                                    colors = listOf(Color.Transparent, HgInk.copy(alpha = 0.85f)),
-                                    startY = 80f
+                                    colors = listOf(Color.Transparent, com.example.heritageguardai.ui.theme.HgMidnightNavy.copy(alpha = 0.9f)),
+                                    startY = 100f
                                 )
                             )
                     )
-                    Surface(
-                        modifier = Modifier
-                            .align(Alignment.TopStart)
-                            .padding(12.dp),
-                        shape = RoundedCornerShape(8.dp),
-                        color = HgGold
-                    ) {
-                        Text(
-                            text = "FEATURED SITE",
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, letterSpacing = 1.sp),
-                            color = HgInk,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                        )
-                    }
                     Row(
                         modifier = Modifier
                             .align(Alignment.BottomStart)
                             .fillMaxWidth()
-                            .padding(14.dp),
-                        verticalAlignment = Alignment.Bottom,
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = com.example.heritageguardai.ui.theme.HgAntiqueGold
+                            ) {
+                                Text(
+                                    text = "FEATURED SITE",
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, letterSpacing = 1.sp),
+                                    color = com.example.heritageguardai.ui.theme.HgMidnightNavy,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                )
+                            }
+                            Spacer(modifier = Modifier.height(6.dp))
                             Text(
                                 text = featured.name,
                                 style = MaterialTheme.typography.titleLarge.copy(color = Color.White, fontWeight = FontWeight.Bold)
                             )
                             Text(
                                 text = featured.location,
-                                style = MaterialTheme.typography.bodySmall.copy(color = Color.White.copy(alpha = 0.82f))
+                                style = MaterialTheme.typography.bodySmall.copy(color = Color.White.copy(alpha = 0.85f))
                             )
                         }
-                        Box(
-                            modifier = Modifier
-                                .size(34.dp)
-                                .clip(CircleShape)
-                                .background(HgGold),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.PlayArrow,
-                                contentDescription = "Open monument",
-                                tint = HgInk,
-                                modifier = Modifier.size(20.dp)
+                        
+                        // Health score ring & Scan now button
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            com.example.heritageguardai.ui.components.ProgressRing(
+                                progress = 0.94f,
+                                label = "94%",
+                                color = com.example.heritageguardai.ui.theme.HgEmerald
                             )
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Surface(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .clickable(onClick = onOpenScan),
+                                color = com.example.heritageguardai.ui.theme.HgAntiqueGold,
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.CenterFocusStrong,
+                                        contentDescription = null,
+                                        tint = com.example.heritageguardai.ui.theme.HgMidnightNavy,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                    Text(
+                                        text = "Scan now",
+                                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                        color = com.example.heritageguardai.ui.theme.HgMidnightNavy
+                                    )
+                                }
+                            }
                         }
                     }
                 }
             }
 
-            // 3 KPI tiles row (matching Figma: Monuments, Analyses, Alerts)
-            item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    KpiTile(
-                        value = "${monuments.size}",
-                        label = "Monuments",
-                        icon = Icons.Rounded.AccountBalance,
-                        modifier = Modifier.weight(1f),
-                        onClick = onOpenGallery
-                    )
-                    KpiTile(
-                        value = "${inspections.size}",
-                        label = "Analyses",
-                        icon = Icons.Rounded.Assessment,
-                        modifier = Modifier.weight(1f),
-                        onClick = onOpenTimeline
-                    )
-                    KpiTile(
-                        value = "$unreadAlerts",
-                        label = "Alerts",
-                        icon = Icons.Rounded.ErrorOutline,
-                        accentColor = HgAlertText,
-                        iconBg = HgAlertBg,
-                        modifier = Modifier.weight(1f),
-                        onClick = onOpenNotifications
-                    )
-                }
-            }
-
-            // Quick Actions 2x2 Grid
+            // 3. Four quick-action cards
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        text = "Quick actions",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
+                    com.example.heritageguardai.ui.components.SectionHeader(title = "Quick actions")
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        QuickActionTile(
-                            title = "Register sculpture",
-                            icon = Icons.Rounded.Add,
-                            onClick = onOpenRegister,
-                            modifier = Modifier.weight(1f)
-                        )
                         QuickActionTile(
                             title = "AI Scan",
                             icon = Icons.Rounded.CenterFocusStrong,
                             onClick = onOpenScan,
                             modifier = Modifier.weight(1f)
                         )
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
                         QuickActionTile(
                             title = "3D Digital Twin",
                             icon = Icons.Rounded.ViewInAr,
@@ -300,78 +284,209 @@ fun HomeDashboardScreen(
                             modifier = Modifier.weight(1f)
                         )
                         QuickActionTile(
-                            title = "Reports & PDFs",
-                            icon = Icons.Rounded.Description,
-                            onClick = onOpenReports,
+                            title = "Environment",
+                            icon = Icons.Rounded.WbSunny,
+                            onClick = onOpenEnvironment,
+                            modifier = Modifier.weight(1f)
+                        )
+                        QuickActionTile(
+                            title = "Maintenance",
+                            icon = Icons.Rounded.Schedule,
+                            onClick = onOpenMaintenance,
                             modifier = Modifier.weight(1f)
                         )
                     }
                 }
             }
 
-            // Monitoring Hub Strip
+            // 4. Three animated status cards
             item {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    HubPillCard(
-                        title = "Environment",
-                        subtitle = "29.4°C · 72% RH",
-                        icon = Icons.Rounded.WbSunny,
-                        onClick = onOpenEnvironment
-                    )
-                    HubPillCard(
-                        title = "Predictive AI",
-                        subtitle = "2025–2030 outlook",
-                        icon = Icons.Rounded.Assessment,
-                        onClick = onOpenPredictive
-                    )
-                    HubPillCard(
-                        title = "Maintenance",
-                        subtitle = "4 open tasks",
-                        icon = Icons.Rounded.Schedule,
-                        onClick = onOpenMaintenance
-                    )
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    com.example.heritageguardai.ui.components.SectionHeader(title = "System status")
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        com.example.heritageguardai.ui.components.GlassCard(modifier = Modifier.weight(1f)) {
+                            Column {
+                                Text(
+                                    text = "Active Monitors",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = HgSlate
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = "12 Sites",
+                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = com.example.heritageguardai.ui.theme.HgEmerald
+                                )
+                            }
+                        }
+                        com.example.heritageguardai.ui.components.GlassCard(modifier = Modifier.weight(1f)) {
+                            Column {
+                                Text(
+                                    text = "Critical Alerts",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = HgSlate
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = "$unreadAlerts Active",
+                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = HgAlertText
+                                )
+                            }
+                        }
+                        com.example.heritageguardai.ui.components.GlassCard(modifier = Modifier.weight(1f)) {
+                            Column {
+                                Text(
+                                    text = "Env. Index",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = HgSlate
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = "Optimal",
+                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = com.example.heritageguardai.ui.theme.HgCyan
+                                )
+                            }
+                        }
+                    }
                 }
             }
 
-            // Recent Inspections
+            // 5. One priority alert card
             item {
-                Row(
+                com.example.heritageguardai.ui.components.GlassCard(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    containerColor = HgAlertBg.copy(alpha = 0.5f),
+                    borderColor = HgAlertText.copy(alpha = 0.3f),
+                    onClick = onOpenNotifications
                 ) {
-                    Text(
-                        text = "Recent inspections",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                    Text(
-                        text = "View all",
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = HgBronze,
-                        modifier = Modifier.clickable(onClick = onOpenTimeline)
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(42.dp)
+                                    .clip(CircleShape)
+                                    .background(HgAlertText),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.ErrorOutline,
+                                    contentDescription = null,
+                                    tint = Color.White,
+                                    modifier = Modifier.size(22.dp)
+                                )
+                            }
+                            Column {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        text = "Priority Alert",
+                                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                        color = HgAlertText
+                                    )
+                                    com.example.heritageguardai.ui.components.DemoDataBadge(text = "Demonstration data")
+                                }
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = "Micro-crack propagation detected on Temple East Wing.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                        }
+                        Icon(
+                            imageVector = Icons.Rounded.ChevronRight,
+                            contentDescription = null,
+                            tint = HgAlertText
+                        )
+                    }
                 }
             }
 
-            items(inspections.take(2)) { entry ->
-                MenuRowCard(
-                    title = "${featured.name} · ${entry.title}",
-                    subtitle = "${entry.date} · ${entry.summary}",
-                    icon = Icons.Rounded.History,
-                    trailing = { ConditionPill(entry.status) },
-                    onClick = onOpenTimeline
-                )
-            }
-
+            // 6. Swipeable monument carousel
             item {
-                SampleDataBanner()
-                Spacer(modifier = Modifier.height(10.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    com.example.heritageguardai.ui.components.SectionHeader(
+                        title = "Monitored monuments",
+                        actionText = "View all",
+                        onActionClick = onOpenGallery
+                    )
+                    LazyRow(
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        contentPadding = PaddingValues(horizontal = 2.dp)
+                    ) {
+                        items(monuments) { monument ->
+                            Box(
+                                modifier = Modifier
+                                    .width(220.dp)
+                                    .height(150.dp)
+                                    .clip(RoundedCornerShape(18.dp))
+                                    .clickable { onOpenMonument(monument) }
+                            ) {
+                                Image(
+                                    painter = painterResource(id = monument.heroImageRes),
+                                    contentDescription = monument.name,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier.fillMaxSize()
+                                )
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .background(
+                                            Brush.verticalGradient(
+                                                colors = listOf(Color.Transparent, com.example.heritageguardai.ui.theme.HgMidnightNavy.copy(alpha = 0.88f)),
+                                                startY = 60f
+                                            )
+                                        )
+                                )
+                                Column(
+                                    modifier = Modifier
+                                        .align(Alignment.BottomStart)
+                                        .padding(12.dp)
+                                ) {
+                                    Text(
+                                        text = monument.name,
+                                        style = MaterialTheme.typography.titleSmall.copy(color = Color.White, fontWeight = FontWeight.Bold),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                    Spacer(modifier = Modifier.height(2.dp))
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(
+                                            text = monument.location,
+                                            style = MaterialTheme.typography.bodySmall.copy(color = Color.White.copy(alpha = 0.8f)),
+                                            maxLines = 1,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                        com.example.heritageguardai.ui.components.StatusIndicator(severity = monument.condition.label)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            
+            item {
+                Spacer(modifier = Modifier.height(24.dp))
             }
         }
     }
