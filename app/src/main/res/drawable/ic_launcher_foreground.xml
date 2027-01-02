@@ -1,30 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:pathData="M31,63.928c0,0 6.4,-11 12.1,-13.1c7.2,-2.6 26,-1.4 26,-1.4l38.1,38.1L107,108.928l-32,-1L31,63.928z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:endX="85.84757"
-                android:endY="92.4963"
-                android:startX="42.9492"
-                android:startY="49.59793"
-                android:type="linear">
-                <item
-                    android:color="#44000000"
-                    android:offset="0.0" />
-                <item
-                    android:color="#00000000"
-                    android:offset="1.0" />
-            </gradient>
-        </aapt:attr>
-    </path>
+
+    <!-- Protective Shield Base (Emerald #10A878) -->
     <path
-        android:fillColor="#FFFFFF"
-        android:fillType="nonZero"
-        android:pathData="M65.3,45.828l3.8,-6.6c0.2,-0.4 0.1,-0.9 -0.3,-1.1c-0.4,-0.2 -0.9,-0.1 -1.1,0.3l-3.9,6.7c-6.3,-2.8 -13.4,-2.8 -19.7,0l-3.9,-6.7c-0.2,-0.4 -0.7,-0.5 -1.1,-0.3C38.8,38.328 38.7,38.828 38.9,39.228l3.8,6.6C36.2,49.428 31.7,56.028 31,63.928h46C76.3,56.028 71.8,49.428 65.3,45.828zM43.4,57.328c-0.8,0 -1.5,-0.5 -1.8,-1.2c-0.3,-0.7 -0.1,-1.5 0.4,-2.1c0.5,-0.5 1.4,-0.7 2.1,-0.4c0.7,0.3 1.2,1 1.2,1.8C45.3,56.528 44.5,57.328 43.4,57.328L43.4,57.328zM64.6,57.328c-0.8,0 -1.5,-0.5 -1.8,-1.2s-0.1,-1.5 0.4,-2.1c0.5,-0.5 1.4,-0.7 2.1,-0.4c0.7,0.3 1.2,1 1.2,1.8C66.5,56.528 65.6,57.328 64.6,57.328L64.6,57.328z"
-        android:strokeWidth="1"
-        android:strokeColor="#00000000" />
+        android:fillColor="#10A878"
+        android:pathData="M54,18 C72,18 86,22 86,22 L86,52 C86,72 71,86 54,94 C37,86 22,72 22,52 L22,22 C22,22 36,18 54,18 Z" />
+
+    <!-- Shield Inner Glow / Border Highlight -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#35D6E8"
+        android:strokeWidth="1.5"
+        android:pathData="M54,21 C70,21 83,25 83,25 L83,52 C83,70 69,83 54,90 C39,83 25,70 25,52 L25,25 C25,25 38,21 54,21 Z" />
+
+    <!-- Temple Gopuram Silhouette (Antique Gold #C9A24A) -->
+    <!-- Base tier -->
+    <path
+        android:fillColor="#C9A24A"
+        android:pathData="M42,74 L66,74 L68,62 L40,62 Z" />
+    <!-- Tier 2 -->
+    <path
+        android:fillColor="#C9A24A"
+        android:pathData="M44,62 L64,62 L66,52 L42,52 Z" />
+    <!-- Tier 3 -->
+    <path
+        android:fillColor="#C9A24A"
+        android:pathData="M46,52 L62,52 L64,42 L44,42 Z" />
+    <!-- Gopuram apex / dome -->
+    <path
+        android:fillColor="#C9A24A"
+        android:pathData="M48,42 L60,42 L54,30 Z" />
+
+    <!-- AI Circuit Nodes & Connections (Cyan #35D6E8) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#35D6E8"
+        android:strokeWidth="1.2"
+        android:pathData="M34,48 L46,48 M62,48 L74,48 M38,62 L44,62 M64,62 L70,62" />
+    <path
+        android:fillColor="#35D6E8"
+        android:pathData="M34,48 a2,2 0,1 1,-4 0 a2,2 0,1 1,4 0 M74,48 a2,2 0,1 1,-4 0 a2,2 0,1 1,4 0 M38,62 a2,2 0,1 1,-4 0 a2,2 0,1 1,4 0 M70,62 a2,2 0,1 1,-4 0 a2,2 0,1 1,4 0" />
+
+    <!-- Thin Scan Line (Cyan #35D6E8) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#35D6E8"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M28,54 L80,54" />
 </vector>
