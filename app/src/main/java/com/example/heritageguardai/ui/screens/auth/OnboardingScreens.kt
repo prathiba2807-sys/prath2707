@@ -64,6 +64,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -96,76 +97,76 @@ import kotlinx.coroutines.delay
 fun SplashScreen(
     onFinished: () -> Unit
 ) {
+    var startMottoFade by remember { mutableStateOf(false) }
+
+    val scaleAnim by animateFloatAsState(
+        targetValue = 1f,
+        animationSpec = tween(durationMillis = 1500, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+        label = "logoScale"
+    )
+
+    val alphaAnim by animateFloatAsState(
+        targetValue = 1f,
+        animationSpec = tween(durationMillis = 1500, easing = LinearEasing),
+        label = "logoAlpha"
+    )
+
+    val mottoAlpha by animateFloatAsState(
+        targetValue = if (startMottoFade) 1f else 0f,
+        animationSpec = tween(durationMillis = 1000, easing = LinearEasing),
+        label = "mottoAlpha"
+    )
+
     LaunchedEffect(Unit) {
-        delay(2200)
+        // Step 1: Logo scale-in & display for 1.5s
+        delay(1500)
+        // Step 2 & 3: Fade in motto, keep visible for 5 seconds
+        startMottoFade = true
+        delay(5000)
+        // Step 4: Finish / navigate
         onFinished()
     }
-    Column(
+
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .clickable(onClick = onFinished)
-            .padding(horizontal = 24.dp, vertical = 36.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+            .background(Color(0xFF0B1426))
+            .clickable(onClick = onFinished),
+        contentAlignment = Alignment.Center
     ) {
-        Spacer(modifier = Modifier.weight(0.8f))
-        Box(
-            modifier = Modifier
-                .size(58.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(HgGold),
-            contentAlignment = Alignment.Center
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+            modifier = Modifier.padding(horizontal = 24.dp)
         ) {
-            Icon(
-                imageVector = Icons.Rounded.Shield,
-                contentDescription = "HeritageGuard AI",
-                tint = HgInk,
-                modifier = Modifier.size(30.dp)
+            // App Logo Emblem (without text)
+            Box(
+                modifier = Modifier
+                    .size(110.dp)
+                    .graphicsLayer(scaleX = scaleAnim, scaleY = scaleAnim, alpha = alphaAnim),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.ic_heritage_logo),
+                    contentDescription = "HeritageGuard AI Logo",
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+            Spacer(modifier = Modifier.height(24.dp))
+            Text(
+                text = "Preserving the Past, Predicting the Future",
+                style = MaterialTheme.typography.titleMedium.copy(
+                    fontWeight = FontWeight.Medium,
+                    letterSpacing = 0.5.sp
+                ),
+                color = Color(0xFFF6F1E4),
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .graphicsLayer(alpha = mottoAlpha)
             )
         }
-        Spacer(modifier = Modifier.height(18.dp))
-        Text(
-            text = "HERITAGEGUARD AI",
-            style = MaterialTheme.typography.headlineMedium.copy(
-                fontWeight = FontWeight.ExtraBold,
-                letterSpacing = 1.6.sp
-            ),
-            color = MaterialTheme.colorScheme.onBackground
-        )
-        Spacer(modifier = Modifier.height(6.dp))
-        Text(
-            text = "Preserving the Past · Protecting the Future",
-            style = MaterialTheme.typography.bodySmall,
-            color = HgSlate,
-            textAlign = TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(28.dp))
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(260.dp)
-                .clip(RoundedCornerShape(20.dp))
-                .background(HgSandBackdrop)
-                .border(1.dp, HgBorder, RoundedCornerShape(20.dp)),
-            contentAlignment = Alignment.Center
-        ) {
-            Image(
-                painter = painterResource(id = R.drawable.img_sculpture_isolated),
-                contentDescription = "Temple Guardian sandstone sculpture",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-        }
-        Spacer(modifier = Modifier.height(26.dp))
-        OnboardingDots(activeIndex = 0, total = 3)
-        Spacer(modifier = Modifier.height(10.dp))
-        Text(
-            text = "Tap anywhere to continue",
-            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.6.sp),
-            color = HgSlate
-        )
-        Spacer(modifier = Modifier.weight(1f))
     }
 }
 
