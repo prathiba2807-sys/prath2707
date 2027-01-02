@@ -1,11 +1,20 @@
 package com.example.heritageguardai.ui.components
 
+import androidx.compose.animation.*
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -847,6 +856,50 @@ fun MonumentImageBanner(
     }
 }
 
+/**
+ * Reusable FluidIconButton providing liquid-style touch press scale down, spring back, and ripple effect.
+ */
+@Composable
+fun FluidIconButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceVariant,
+    contentColor: Color = MaterialTheme.colorScheme.onSurface,
+    content: @Composable () -> Unit
+) {
+    var pressed by remember { mutableStateOf(false) }
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.90f else 1f,
+        animationSpec = spring(dampingRatio = 0.5f, stiffness = 400f),
+        label = "fluidPress"
+    )
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+
+    Surface(
+        modifier = modifier
+            .scale(scale)
+            .clip(CircleShape)
+            .clickable(
+                enabled = enabled,
+                onClick = {
+                    haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                    onClick()
+                }
+            ),
+        color = containerColor,
+        contentColor = contentColor,
+        shape = CircleShape
+    ) {
+        Box(
+            modifier = Modifier.padding(10.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            content()
+        }
+    }
+}
+
 enum class BottomTab(
     val label: String,
     val icon: ImageVector
@@ -868,7 +921,7 @@ fun HeritageBottomNavBar(
     val infiniteTransition = rememberInfiniteTransition(label = "scanPulse")
     val pulseScale by infiniteTransition.animateFloat(
         initialValue = 1f,
-        targetValue = 1.12f,
+        targetValue = 1.15f,
         animationSpec = infiniteRepeatable(
             animation = tween(800, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
@@ -877,16 +930,16 @@ fun HeritageBottomNavBar(
     )
 
     val isDark = MaterialTheme.colorScheme.background.red < 0.2f
-    val glassBg = if (isDark) Color(0xFF211C16).copy(alpha = 0.9f) else Color(0xFFFCF9F2).copy(alpha = 0.9f)
+    val glassBg = if (isDark) Color(0xFF211C16).copy(alpha = 0.92f) else Color(0xFFFCF9F2).copy(alpha = 0.92f)
 
     Surface(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 12.dp)
-            .shadow(12.dp, RoundedCornerShape(32.dp), clip = false),
+            .shadow(16.dp, RoundedCornerShape(32.dp), clip = false),
         color = glassBg,
         shape = RoundedCornerShape(32.dp),
-        border = BorderStroke(1.dp, HgGold.copy(alpha = 0.35f))
+        border = BorderStroke(1.dp, HgGold.copy(alpha = 0.4f))
     ) {
         Row(
             modifier = Modifier
@@ -898,12 +951,20 @@ fun HeritageBottomNavBar(
             BottomTab.entries.forEach { tab ->
                 val isSelected = tab == selectedTab
                 val isCenterScan = tab == BottomTab.SCAN
-                
+
+                // Spring scale on press for touch interaction
+                var tabPressed by remember { mutableStateOf(false) }
+                val tabScale by animateFloatAsState(
+                    targetValue = if (tabPressed) 0.88f else if (isSelected) 1.1f else 1f,
+                    animationSpec = spring(dampingRatio = 0.55f, stiffness = 350f),
+                    label = "tabScale"
+                )
+
                 if (isCenterScan) {
                     Box(
                         modifier = Modifier
                             .size(54.dp)
-                            .scale(pulseScale)
+                            .scale(pulseScale * tabScale)
                             .clip(CircleShape)
                             .background(HgGold)
                             .clickable {
@@ -922,33 +983,42 @@ fun HeritageBottomNavBar(
                 } else {
                     Surface(
                         modifier = Modifier
+                            .scale(tabScale)
                             .clip(RoundedCornerShape(20.dp))
                             .clickable {
                                 haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
                                 onTabSelected(tab)
                             },
-                        color = if (isSelected) HgGoldSoft else Color.Transparent,
-                        shape = RoundedCornerShape(20.dp)
+                        color = if (isSelected) com.example.heritageguardai.ui.theme.HgEmerald.copy(alpha = 0.18f) else Color.Transparent,
+                        shape = RoundedCornerShape(20.dp),
+                        border = if (isSelected) BorderStroke(1.5.dp, com.example.heritageguardai.ui.theme.HgEmerald) else null
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Icon(
                                 imageVector = tab.icon,
                                 contentDescription = tab.label,
-                                tint = if (isSelected) HgBronze else HgSlate,
-                                modifier = Modifier.size(20.dp)
+                                tint = if (isSelected) HgGold else HgSlate,
+                                modifier = Modifier
+                                    .size(20.dp)
+                                    .graphicsLayer(translationY = if (isSelected) -2f else 0f)
                             )
-                            if (isSelected) {
+                            AnimatedVisibility(
+                                visible = isSelected,
+                                enter = fadeIn(tween(200)) + expandHorizontally(tween(200)),
+                                exit = fadeOut(tween(150)) + shrinkHorizontally(tween(150))
+                            ) {
                                 Text(
                                     text = tab.label,
                                     style = MaterialTheme.typography.labelSmall.copy(
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold
                                     ),
-                                    color = HgBronze
+                                    color = HgGold,
+                                    maxLines = 1
                                 )
                             }
                         }
