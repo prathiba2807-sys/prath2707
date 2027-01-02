@@ -168,7 +168,7 @@ fun HeritageGuardApp(
                 HeritageBottomNavBar(
                     selectedTab = currentRoute.selectedTab,
                     onTabSelected = { tab ->
-                        val target = when (tab) {
+                        val target =  when (tab) {
                             BottomTab.HOME -> HeritageRoute.HOME
                             BottomTab.LIBRARY -> HeritageRoute.GALLERY
                             BottomTab.SCAN -> HeritageRoute.CAMERA_SCAN
